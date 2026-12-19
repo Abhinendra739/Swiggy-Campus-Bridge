@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Bridge – Dinner from Ashta &amp; Sehore, delivered to your hostel</title>
+<style>
+:root{--bg:#FAF6F1;--surface:#fff;--sunk:#F1E9DF;--text:#1F1A16;--muted:#6B5F54;--line:#E2D6C8;--accent:#B3400A;--accent-fg:#fff;--ok:#1F6B45;--danger:#A32020;--teal:#0F766E;--violet:#6D28D9;--shadow:0 1px 2px rgba(31,26,22,.06),0 8px 24px -12px rgba(31,26,22,.18);--spring:cubic-bezier(.34,1.56,.64,1);color-scheme:light}
+:root[data-theme="dark"]{--bg:#14110F;--surface:#1F1B18;--sunk:#2A2420;--text:#F5EFE8;--muted:#B5A99C;--line:#3A322C;--accent:#FF9A57;--accent-fg:#1A0F08;--ok:#6FD3A0;--danger:#FF8A8A;--teal:#5EEAD4;--violet:#C4B5FD;--shadow:0 8px 24px -12px rgba(0,0,0,.7);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:140px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif}
+h1,h2,h3,.brand{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;letter-spacing:-.01em}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--text);outline-offset:3px;border-radius:8px}
+header{position:sticky;top:0;z-index:25;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:10px;padding:12px 18px;flex-wrap:wrap;transition:padding .3s var(--spring)}
+header.small .bar{padding-top:6px;padding-bottom:6px}
+.lead-controls,.right-controls{display:inline-flex;align-items:center;gap:6px}
+.brand{font-size:1.35rem;font-weight:700;transform-origin:left center;transition:transform .3s var(--spring);white-space:nowrap}
+header.small .brand{transform:scale(.86)}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);background:var(--surface);border-radius:999px;font-weight:600;font-size:.88rem}
+.icon-btn:hover{border-color:var(--text)}
+.badge{min-width:20px;height:20px;border-radius:10px;background:var(--accent);color:var(--accent-fg);font-size:.75rem;display:grid;place-items:center;padding:0 5px;font-weight:700}
+.badge.pop{animation:pop .4s var(--spring)}
+@keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+.top-search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.search-box{position:relative;flex:1;min-width:160px;max-width:320px}
+.search-box input{width:100%;min-height:38px;padding:6px 32px 6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:.88rem}
+.search-box input:focus{outline:none;border-color:var(--accent)}
+.search-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);font-weight:700;padding:2px 6px}
+.veg-toggle{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:.84rem;font-weight:700;transition:all .2s}
+.veg-toggle[data-mode="veg"]{border-color:var(--ok);color:var(--ok)}
+.veg-toggle[data-mode="nonveg"]{border-color:var(--danger);color:var(--danger)}
+.vsq{width:12px;height:12px;border:2px solid currentColor;border-radius:3px;position:relative;display:inline-block}
+.vsq::after{content:"";position:absolute;inset:2px;border-radius:50%;background:currentColor}
+.icon-sun,.icon-moon{display:none}
+:root:not([data-theme="dark"]) .icon-moon{display:block}
+:root[data-theme="dark"] .icon-sun{display:block}
+.tab-strip{max-width:1100px;margin:auto;padding:0 18px 10px;display:flex;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.tab-strip::-webkit-scrollbar{display:none}
+.pills{position:relative;display:inline-flex;background:var(--sunk);border-radius:999px;padding:4px;overflow-x:auto;max-width:100%;scrollbar-width:none;-ms-overflow-style:none}
+.pills::-webkit-scrollbar{display:none}
+.pills button{position:relative;z-index:1;border:0;background:none;padding:7px 14px;border-radius:999px;font-weight:600;min-height:36px;font-size:.88rem;white-space:nowrap}
+.pills button[aria-selected="true"]{color:var(--accent-fg)}
+.glide{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--accent);transition:transform .4s var(--spring),width .4s var(--spring)}
+main{max-width:1100px;margin:auto;padding:24px 18px 120px}
+.hero{display:grid;gap:12px;margin-bottom:22px}
+.hero h1{font-size:clamp(1.85rem,4.5vw,2.75rem);line-height:1.1;margin:0;max-width:22ch}
+.hero p{margin:0;color:var(--muted);max-width:65ch}
+.status-row{display:flex;flex-wrap:wrap;gap:8px}
+.status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:.8rem;font-weight:600}
+.van{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:grid;gap:12px}
+.van-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.meter{height:12px;border-radius:6px;background:var(--sunk);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--accent);border-radius:6px;transition:width .7s var(--spring)}
+.meter.teal i{background:var(--teal)}
+.muted{color:var(--muted);font-size:.9rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;min-height:36px;font-weight:600;font-size:.86rem}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--sunk)}
+.chip[aria-pressed="true"]::before{content:"✓ "}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));margin-top:18px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);transition:opacity .45s,transform .45s var(--spring)}
+.card.in{opacity:1;transform:none}
+.card h3{margin:0;font-size:1.18rem}
+.meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.86rem;margin:4px 0 12px}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.item .n{flex:1;min-width:0}
+.item .p{font-weight:700;font-size:.92rem}
+.prep{font-size:.78rem;color:var(--muted)}
+.veg{display:inline-block;width:11px;height:11px;border:2px solid var(--ok);border-radius:3px;position:relative;margin-right:6px;vertical-align:-1px}
+.veg::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--ok)}
+.veg.nv{border-color:var(--danger)}.veg.nv::after{background:var(--danger)}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--accent);border-radius:999px;overflow:hidden;background:var(--surface)}
+.step button{width:34px;height:34px;border:0;background:none;font-size:1.1rem;font-weight:700;color:var(--accent)}
+.step output{min-width:22px;text-align:center;font-weight:700}
+.add{min-height:36px;padding:0 16px;border-radius:999px;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);font-weight:700;font-size:.86rem}
+.add:hover{background:var(--accent);color:var(--accent-fg)}
+.pass-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-bottom:18px}
+.pass-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:grid;gap:10px}
+.pass-card ul{margin:0;padding-left:18px;font-size:.86rem;color:var(--muted)}
+.tracker{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.tracker div{padding:10px 8px;border-radius:10px;border:1px solid var(--line);font-size:.78rem;font-weight:600;text-align:center}
+.tracker div.done{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.panel[hidden]{display:none}
+.empty{padding:36px 16px;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:18px;margin-top:18px}
+.odo{display:inline-flex;height:1.2em;line-height:1.2em;overflow:hidden;vertical-align:bottom;font-variant-numeric:tabular-nums}
+.odo .d{display:block;height:1.2em;overflow:hidden}
+.odo .s{display:block;transition:transform .55s var(--spring)}
+.odo .s span{display:block;height:1.2em}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:50;background:var(--surface);display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .45s var(--spring);right:0;top:0;bottom:0;width:min(420px,100%);transform:translateX(105%);border-left:1px solid var(--line)}
+.drawer.on{transform:none}
+#sideMenu{left:0;right:auto;transform:translateX(-105%);border-left:0;border-right:1px solid var(--line)}
+#sideMenu.on{transform:none}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.drawer-head h2{margin:0;font-size:1.25rem}
+.drawer-body{flex:1;overflow:auto;padding:14px 20px}
+.menu-list{display:grid;gap:10px}
+.menu-item{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 14px;border-radius:16px;border:1px solid var(--line);background:var(--bg);text-align:left;font-weight:700;font-size:.94rem}
+.menu-item:hover{border-color:var(--accent);background:var(--sunk)}
+.menu-item small{display:block;font-weight:400;color:var(--muted);font-size:.8rem;margin-top:2px}
+.menu-left{display:flex;align-items:center;gap:12px}
+.menu-icon{width:36px;height:36px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;flex-shrink:0}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);overflow:hidden;transition:height .3s,opacity .25s,padding .3s}
+.line.gone{height:0!important;opacity:0;padding:0}
+.rm{border:0;background:none;color:var(--danger);font-weight:600;text-decoration:underline;padding:0;justify-self:start;font-size:.82rem}
+.coupon-box{display:grid;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.coupon-row{display:flex;gap:6px}
+.coupon-row input{flex:1;min-height:38px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:.85rem;text-transform:uppercase}
+.coupon-msg{font-size:.8rem;font-weight:600}
+.coupon-msg.ok{color:var(--ok)}
+.coupon-msg.err{color:var(--danger)}
+.sum{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:8px;background:var(--surface)}
+.sum div{display:flex;justify-content:space-between;font-size:.92rem}
+.sum .tot{font-size:1.3rem;font-weight:700;font-family:Georgia,serif}
+select,input[type="text"],input[type="email"]{width:100%;padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);min-height:42px}
+label{font-weight:600;font-size:.85rem;display:block;margin-bottom:4px}
+.pay{position:relative;height:48px;width:100%;border:0;border-radius:24px;background:var(--accent);color:var(--accent-fg);font-weight:700;display:grid;place-items:center;transition:width .35s var(--spring);justify-self:center}
+.pay:disabled{background:var(--sunk);color:var(--muted);cursor:not-allowed}
+.pay.busy,.pay.done{width:48px}
+.pay .lab,.pay .spin,.pay .chk{grid-area:1/1;transition:opacity .2s}
+.pay .spin,.pay .chk{opacity:0}
+.pay.busy .lab,.pay.done .lab{opacity:0}.pay.busy .spin{opacity:1}.pay.done .chk{opacity:1}
+.spin{animation:rot .8s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
+.chk path{stroke-dasharray:30;stroke-dashoffset:30}.pay.done .chk path{animation:draw .4s .1s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.modal-card{position:relative;z-index:1;width:min(680px,100%);max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.otp-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:6px}
+.otp-row input{text-align:center;font-weight:700;font-size:1.05rem;padding:8px 0}
+.pitch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.pitch-box{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg)}
+#toasts{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:70;display:grid;gap:8px;width:min(92vw,380px)}
+.toast{background:var(--text);color:var(--bg);padding:12px 14px;border-radius:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;animation:tin .35s var(--spring);box-shadow:var(--shadow)}
+.toast button{background:none;border:0;color:var(--bg);text-decoration:underline;font-weight:700}
+@keyframes tin{from{transform:translateY(16px);opacity:0}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:9}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="bar">
+    <div class="lead-controls">
+      <button class="icon-btn" id="menuBtn" aria-label="Open side menu" aria-expanded="false" style="padding:0 10px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+
+    <div class="brand">Campus Bridge</div>
+
+    <div class="top-search">
+      <div class="search-box">
+        <input id="qInput" type="search" placeholder="Search dishes or spots (e.g. mggi, biryani)…" aria-label="Search dishes and restaurants">
+        <button class="search-clear" id="qClear" hidden aria-label="Clear search">×</button>
+      </div>
+      <button class="veg-toggle" id="vegToggle" data-mode="veg" aria-pressed="true" title="Toggle Veg or Non-Veg">
+        <span class="vsq"></span><span id="vegLabel">Veg</span>
+      </button>
+      <button class="chip" id="under150" aria-pressed="false">Under ₹150</button>
+    </div>
+
+    <div class="right-controls">
+      <button class="icon-btn" id="theme" aria-label="Switch theme" title="Switch light or dark theme" style="padding:0 10px">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn" id="hdrCartBtn" aria-label="Open cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="badge" id="badge">0</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-strip">
+    <div class="pills" id="tabs" role="tablist" aria-label="Delivery type">
+      <span class="glide"></span>
+      <button role="tab" aria-selected="true" data-tab="express">Sehore &amp; Ashta Express</button>
+      <button role="tab" aria-selected="false" data-tab="batch">Bhopal Mega-Batch</button>
+      <button role="tab" aria-selected="false" data-tab="cafes">24×7 Campus Cafés</button>
+      <!-- Hidden Pickup & Micro-Pod tab (preserved for later)
+      <button role="tab" aria-selected="false" data-tab="campus">Pickup &amp; Micro-Pod</button>
+      -->
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>City dinner &amp; 24×7 campus cafés, delivered to your hostel gate.</h1>
+    <p>VIT Bhopal sits on the highway between towns. Pool orders into nearby Sehore/Ashta vans (15 orders, flat ₹20), Bhopal city mega-batches (30 orders, flat ₹30), or order 24×7 from campus cafés.</p>
+    <div class="status-row">
+      <span class="status-pill">Kothri Kalan Hwy: Clear</span>
+      <span class="status-pill">Bhopal–Indore Hwy near Phanda: ETA +20 min (rain)</span>
+      <span class="status-pill" id="coinBadge">Coins: 50</span>
+      <span class="status-pill" id="passBadge" hidden></span>
+    </div>
+  </section>
+
+  <!-- TIER 1: SEHORE & ASHTA EXPRESS -->
+  <div class="panel" id="p-express">
+    <div class="van">
+      <div class="van-top"><h2 style="margin:0;font-size:1.25rem" id="exTitle">Dinner van · 8:30 PM</h2><span class="muted" id="exNote"></span></div>
+      <div class="meter teal" role="progressbar" aria-valuemin="0" aria-valuemax="15" id="exMeter"><i></i></div>
+      <div class="pills" id="exWindows" role="group" aria-label="Express drop window"></div>
+    </div>
+    <div class="row" style="margin-top:16px" id="exZones" role="group" aria-label="Pickup area"></div>
+    <div class="grid" id="exGrid"></div>
+    <div class="empty" id="exEmpty" hidden>No matching dishes in this area. <button class="chip" data-reset="1" style="margin-left:8px">Clear filters</button></div>
+  </div>
+
+  <!-- TIER 2: BHOPAL CITY MEGA-BATCH -->
+  <div class="panel" id="p-batch" hidden>
+    <div class="van">
+      <div class="van-top"><h2 style="margin:0;font-size:1.25rem" id="bpTitle">Bhopal Dinner · 8:30 PM</h2><span class="muted" id="bpNote"></span></div>
+      <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="30" id="bpMeter"><i></i></div>
+      <div class="row" style="justify-content:space-between">
+        <div class="pills" id="bpWindows" role="group" aria-label="Bhopal drop window"></div>
+        <button class="chip" id="safeToggle" aria-pressed="true">Highway Travel-Safe Filter</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:16px" id="bpHubs" role="group" aria-label="Bhopal hubs"></div>
+    <div class="grid" id="bpGrid"></div>
+    <div class="empty" id="bpEmpty" hidden>No matching Bhopal dishes. <button class="chip" data-reset="1" style="margin-left:8px">Clear filters</button></div>
+  </div>
+
+  <!-- TIER 3: 24×7 CAMPUS CAFÉS -->
+  <div class="panel" id="p-cafes" hidden>
+    <p class="muted" style="margin:0 0 12px">Only ~200 m from AB-1 — self-pickup is faster between classes. Hostel runner fee is ₹10 (FREE ≥ ₹199 or with Meal Pass).</p>
+    <div class="pass-grid" id="passGrid"></div>
+    <div class="van" id="trackerBox" hidden style="margin-bottom:18px">
+      <div class="van-top"><h3 style="margin:0" id="trkTitle">Live Order</h3><span class="muted">ETA 12 min</span></div>
+      <div class="tracker" id="trkSteps">
+        <div class="done">1. Confirmed</div><div>2. Preparing</div><div>3. Runner</div><div>4. Delivered</div>
+      </div>
+    </div>
+    <div class="grid" id="cfGrid"></div>
+    <div class="empty" id="cfEmpty" hidden>No matching café dishes. <button class="chip" data-reset="1" style="margin-left:8px">Clear filters</button></div>
+  </div>
+</main>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- LEFT SIDE MENU BAR -->
+<aside class="drawer" id="sideMenu" role="dialog" aria-modal="true" aria-label="Side menu" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Menu</h2>
+    <button class="icon-btn" id="closeMenu">Close</button>
+  </div>
+  <div class="drawer-body">
+    <div class="menu-list">
+      <button class="menu-item" id="cartBtn">
+        <span class="menu-left">
+          <span class="menu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0"/></svg></span>
+          <span>Cart<small>View your 3 separate carts &amp; checkout</small></span>
+        </span>
+        <span class="badge" id="menuBadge">0</span>
+      </button>
+
+      <button class="menu-item" id="acctBtn">
+        <span class="menu-left">
+          <span class="menu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+          <span>Account<small>VIT Bhopal verification, wallet &amp; orders</small></span>
+        </span>
+        <span class="muted">→</span>
+      </button>
+
+      <button class="menu-item" id="pitchBtn">
+        <span class="menu-left">
+          <span class="menu-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-6M22 20H2"/></svg></span>
+          <span>Pitch View<small>4-model unit economics comparison</small></span>
+        </span>
+        <span class="muted">→</span>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- TRIPLE-CART DRAWER -->
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-label="Your separate carts" aria-hidden="true">
+  <div class="drawer-head"><h2>Your Separate Carts</h2><button class="icon-btn" id="closeCart">Close</button></div>
+  <div style="padding:10px 20px 0">
+    <div class="pills" id="cartTabs" style="width:100%"><span class="glide"></span>
+      <button aria-selected="true" data-ctab="express" style="flex:1">Exp</button>
+      <button aria-selected="false" data-ctab="batch" style="flex:1">Bhopal</button>
+      <button aria-selected="false" data-ctab="cafes" style="flex:1">24×7</button>
+    </div>
+  </div>
+  <div class="drawer-body" id="cartLines"></div>
+  <div class="sum">
+    <div style="display:block"><label for="gate">Hostel block / gate</label>
+      <select id="gate"><option>Boys Hostel Gate A</option><option>Boys Hostel Block 1</option><option>Boys Hostel Block 2</option><option>Girls Hostel Main Gate</option><option>AB-1 Pickup Point</option></select></div>
+    <div class="coupon-box">
+      <label for="couponInput" style="margin:0">Coupon code <span class="muted" style="font-weight:400">(Try VIT20, FIRST50, EXAMNIGHT)</span></label>
+      <div class="coupon-row">
+        <input id="couponInput" type="text" placeholder="Enter coupon code" autocomplete="off">
+        <button class="add" id="applyCoupon" type="button" style="min-height:38px">Apply</button>
+        <button class="rm" id="clearCoupon" type="button" hidden style="align-self:center;padding:0 4px">Clear</button>
+      </div>
+      <div id="couponMsg" class="coupon-msg" hidden></div>
+    </div>
+    <div id="passToggles" hidden style="display:grid;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)">
+      <label style="display:flex;justify-content:space-between;align-items:center;margin:0"><span><input type="checkbox" id="usePass"> Apply Meal Pass</span><span id="passLeft" class="muted"></span></label>
+      <label style="display:flex;justify-content:space-between;align-items:center;margin:0"><span><input type="checkbox" id="useCoins"> Redeem Reward Coins</span><span id="coinsVal" class="muted"></span></label>
+    </div>
+    <div><span>Items</span><span id="sSub"></span></div>
+    <div id="sDiscRow" hidden style="color:var(--ok);font-weight:600"><span>Discounts</span><span id="sDisc"></span></div>
+    <div><span id="sFeeLbl">Delivery fee</span><span id="sFee"></span></div>
+    <div class="tot"><span>Total to pay</span><span id="sTot"></span></div>
+    <button class="pay" id="payBtn" disabled><span class="lab" id="payLab">Add items to continue</span><svg class="spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 3a9 9 0 1 0 9 9" stroke-linecap="round"/></svg><svg class="chk" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  </div>
+</aside>
+
+<!-- STUDENT ACCOUNT DRAWER -->
+<aside class="drawer" id="acct" role="dialog" aria-modal="true" aria-label="Student account" aria-hidden="true">
+  <div class="drawer-head"><h2>Student Account</h2><button class="icon-btn" id="closeAcct">Close</button></div>
+  <div class="drawer-body" id="acctBody"></div>
+</aside>
+
+<!-- PAYMENT GATEWAY MODAL -->
+<div class="modal" id="payModal" hidden>
+  <div class="scrim on" id="payScrim"></div>
+  <div class="modal-card">
+    <h2 style="margin:0 0 4px">Swiggy Secure Pay</h2>
+    <p class="muted" id="pmSub" style="margin:0 0 14px"></p>
+    <div style="display:grid;gap:8px;margin-bottom:16px">
+      <label class="chip" style="border-radius:12px;display:flex;align-items:center;gap:8px"><input type="radio" name="pm" value="UPI" checked> UPI (GPay / PhonePe / Paytm)</label>
+      <label class="chip" style="border-radius:12px;display:flex;align-items:center;gap:8px"><input type="radio" name="pm" value="Card"> Credit / Debit Card</label>
+      <label class="chip" style="border-radius:12px;display:flex;align-items:center;gap:8px"><input type="radio" name="pm" value="Wallet"> Swiggy Wallet (<span id="pmWallet">₹450</span>)</label>
+      <label class="chip" style="border-radius:12px;display:flex;align-items:center;gap:8px"><input type="radio" name="pm" value="COD"> Cash / Pay at Hostel Gate</label>
+    </div>
+    <div class="row" style="justify-content:flex-end">
+      <button class="icon-btn" id="pmCancel">Cancel</button>
+      <button class="pay" id="pmConfirm" style="width:auto;padding:0 24px">Pay Securely</button>
+    </div>
+  </div>
+</div>
+
+<!-- PITCH VIEW MODAL -->
+<div class="modal" id="pitchModal" hidden>
+  <div class="scrim on" id="pitchScrim"></div>
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Unit Economics — 4-Model Comparison</h2><button class="icon-btn" id="pitchClose">Close</button></div>
+    <div class="pitch-grid">
+      <div class="pitch-box"><strong>1. Standard 1-to-1</strong><div style="color:var(--danger);font-size:1.3rem;font-weight:700;margin:4px 0">-₹110 / trip</div><p class="muted" style="margin:0">Single highway run loses money. Pin code stays unserviceable.</p></div>
+      <div class="pitch-box"><strong>2. 24×7 Campus Cafés</strong><div style="color:var(--violet);font-size:1.3rem;font-weight:700;margin:4px 0">10–15 min ETA</div><p class="muted" style="margin:0">₹10 runner fee (FREE ≥ ₹199). Zero highway fuel cost.</p></div>
+      <div class="pitch-box"><strong>3. Sehore &amp; Ashta Express</strong><div style="color:var(--teal);font-size:1.3rem;font-weight:700;margin:4px 0">15–28 km · ~30m</div><p class="muted" style="margin:0">15 orders min · ₹20 flat fee · 4 daily runs.</p></div>
+      <div class="pitch-box"><strong>4. Bhopal Mega-Batch</strong><div style="color:var(--accent);font-size:1.3rem;font-weight:700;margin:4px 0">70 km · ~2 hr</div><p class="muted" style="margin:0">30 orders min · ₹30 flat fee · 3 daily runs.</p></div>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+const ZONES=['All nearby','Kothri (2 km)','Ashta (15 km)','Sehore (27 km)'];
+const EX_WINS=[{id:'lunch',n:'Lunch',t:'1:30 PM',c:11},{id:'eve',n:'Evening',t:'6:00 PM',c:9},{id:'dinner',n:'Dinner',t:'8:30 PM',c:12},{id:'late',n:'Late night',t:'11:00 PM',c:8}];
+const BP_WINS=[{id:'lunch',n:'Lunch',t:'1:30 PM',c:19},{id:'dinner',n:'Dinner',t:'8:30 PM',c:26},{id:'midnight',n:'Exam-Fuel',t:'12:00 AM',c:14}];
+const BP_HUBS=['All Hubs','MP Nagar','Kolar Road','TT Nagar'];
+const COUPONS={
+  VIT20:{type:'flat',val:20,min:100,label:'₹20 off orders ₹100+'},
+  FIRST50:{type:'flat',val:50,min:199,label:'₹50 off orders ₹199+'},
+  EXAMNIGHT:{type:'pct',val:15,max:60,min:120,label:'15% off (up to ₹60) on ₹120+'}
+};
+
+const EX=[
+{id:'hv',name:'Hotel Velora & Cafe Vicolo',zone:ZONES[1],km:2.4,eta:'~10 min',note:'Opposite VIT · open till 2 AM',r:4.6,items:[['Blueberry Milkshake',120,0,'Chilled'],['Loaded Cheese Maggi',90,0,'Jain available'],['Cold Coffee',80,0,''],['Veg Grilled Sandwich',110,0,''],['Paneer Tikka Roll',140,0,'']]},
+{id:'ho',name:'Hari Om Restaurant',zone:ZONES[2],km:15.1,eta:'~25 min',note:'Open till 1 AM',r:4.5,items:[['Paneer Rajasthani',220,0,'No onion/garlic option'],['Dal Makhani',180,0,''],['Garlic Naan',50,0,''],['Spring Roll',130,0,''],['Gulab Jamun',60,0,'']]},
+{id:'ma',name:'Maa Annapurna Restaurant',zone:ZONES[2],km:15.9,eta:'~25 min',note:'Open 24 hrs',r:4.4,items:[['Special Veg Thali',150,0,'Jain available'],['Chole Bhature',110,0,''],['Aloo Paratha Combo',90,0,''],['Dal Tadka & Jeera Rice',130,0,'']]},
+{id:'sw',name:'Sanwariya Restaurant Ashta',zone:ZONES[2],km:22.7,eta:'~32 min',note:'Open till 1 AM',r:4.5,items:[['Dal Tadka & Tamatar Chutney',160,0,''],['Bajra/Jwar Roti Combo',120,0,''],['Sev Tamatar',140,0,'']]},
+{id:'lv',name:'Lake View Cafe & Restaurant',zone:ZONES[2],km:14.4,eta:'~24 min',note:'Fast highway run',r:4.3,items:[['Veg Hakka Noodles',130,0,''],['White Sauce Pasta',160,0,''],['Crispy Chilli Potato',120,0,''],['Oreo Shake',110,0,'']]},
+{id:'rk',name:'Rakabi Family Fine Dine',zone:ZONES[2],km:15.4,eta:'~25 min',note:'Open till 12 AM',r:4.6,items:[['Butter Chicken Bowl',240,1,'Spicy'],['Veg Dum Biryani',190,0,''],['Laccha Paratha',45,0,'']]},
+{id:'nb',name:"Naveen's Bapu ki Kutia",zone:ZONES[3],km:23.7,eta:'~34 min',note:'Sehore classic',r:4.6,items:[['Paneer Lababdar',250,0,''],['Paneer Butter Masala',230,0,''],['Veg Pulao & Raita',180,0,''],['Malai Kofta',240,0,'']]},
+{id:'rs',name:'Rasa The Indian Kitchen',zone:ZONES[3],km:28.6,eta:'~38 min',note:'Authentic Malwa',r:4.7,items:[['Dal Baafla Thali',210,0,'Sunday special'],['Kadhai Paneer',220,0,''],['Masala Kulcha',55,0,'']]},
+{id:'rg',name:'Raaga Restaurant - The Manak Bagh',zone:ZONES[3],km:26.3,eta:'~36 min',note:'Handi & tandoor',r:4.5,items:[['Veg Biryani Handi',200,0,''],['Tandoori Platter',260,0,''],['Dal Bukhara',190,0,'']]},
+{id:'md',name:'Madhuban Pure Veg Family Restaurant',zone:ZONES[3],km:29.3,eta:'~39 min',note:'Pure veg · budget',r:4.4,items:[['Budget Student Thali',120,0,'Jain available'],['Chana Masala & 3 Roti',110,0,''],['Veg Fried Rice & Manchurian',160,0,'']]}
+];
+
+const BP=[
+{id:'sg',name:'Sagar Gaire Fast Food',zone:'MP Nagar',eta:'~2 hr van',note:'★ 4.6',items:[['White Sauce Cheese Pasta',190,0,'Travel-Safe',1],['Paneer Kulcha Sandwich',140,0,'Travel-Safe',1],['Peri-Peri French Fries',110,0,'May soften',0]]},
+{id:'bkk',name:'Bapu Ki Kutia',zone:'MP Nagar',eta:'~2 hr van',note:'★ 4.5',items:[['Royal Veg Handi Biryani',220,0,'Travel-Safe',1],['Special MP Thali Box',250,0,'Travel-Safe',1],['Butter Naan & Paneer Combo',210,0,'Travel-Safe',1]]},
+{id:'lp',name:"La Pino'z Pizza",zone:'Kolar Road',eta:'~2 hr van',note:'★ 4.3',items:[['Farmhouse Cheese Pizza (M)',280,0,'Travel-Safe',1],['Stuffed Garlic Bread',150,0,'Best warm',0],['Mac & Cheese Bake',199,0,'Travel-Safe',1]]},
+{id:'mhd',name:'Manohar Dairy & Sweets',zone:'TT Nagar',eta:'~2 hr van',note:'★ 4.7',items:[['Kaju Katli Gift Box (250g)',290,0,'Travel-Safe',1],['Kesar Rasmalai (4 pcs)',180,0,'Travel-Safe',1],['Chole Bhature Express Pack',160,0,'Best fresh',0]]}
+];
+
+const CF=[
+{id:'my',name:'Mayuri Café',zone:'AB-1 Courtyard',eta:'10–15 min',note:'Open 24×7',items:[['Cold Coffee',100,0,''],['Veg Steam Momos',90,0,''],['Paneer Fried Momos',120,0,''],['Butter Cheese Maggi',70,0,'']]},
+{id:'ub',name:'Underbelly Food Court',zone:'Central Student Plaza',eta:'12–18 min',note:'Open 24×7',items:[['Chicken Dum Biryani',160,1,''],['Double Egg Roll',90,1,''],['Paneer Chilli Dry',140,0,''],['KitKat Thick Shake',110,0,'']]},
+{id:'ab',name:'AB-2 Café & Bistro',zone:'Academic Block 2',eta:'10–14 min',note:'Open 24×7',items:[['Pink Sauce Pasta',130,0,''],['Club Grilled Sandwich',95,0,''],['Peach Iced Tea',65,0,'']]},
+{id:'fc',name:'Food Court VIT Bhopal',zone:'Main Dining Avenue',eta:'12–16 min',note:'Open 24×7',items:[['Masala Dosa',85,0,'No onion/garlic option'],['Chole Bhature',100,0,''],['Aloo Pyaz Paratha',75,0,'']]},
+{id:'hn',name:'Hostel Night Canteen & Bakery',zone:'Boys & Girls Block 1',eta:'5–10 min',note:'Open 24×7',items:[['Bun Maska & Chai',45,0,''],['Paneer Puff',35,0,''],['Schezwan Maggi',65,0,''],['Chocolate Truffle Pastry',60,0,'']]}
+];
+
+const PASSES=[
+{id:'s5',name:'Starter Meal Pass',price:500,meals:5,coins:100,perks:['5 meals across all 5 campus cafés','₹100 flat per meal','+100 instant Reward Coins','FREE delivery on pass orders']},
+{id:'p10',name:'Pro Hostel Meal Pass',price:950,meals:10,coins:250,perks:['10 meals across all 5 campus cafés','₹95 per meal (extra ₹50 off)','+250 instant Reward Coins','FREE delivery + 2× future coins']}
+];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],inr=n=>'₹'+n;
+const st={tab:'express',ctab:'express',exWin:'dinner',bpWin:'dinner',exZone:ZONES[0],bpHub:BP_HUBS[0],safeOnly:true,q:'',diet:'veg',under150:false,coupon:'',carts:{express:new Map(),batch:new Map(),cafes:new Map()},exProg:{},bpProg:{},wallet:450,coins:50,passCredits:0,passName:'',user:{name:'Aarav Sharma',reg:'22BCE10428',email:'aarav.sharma2022@vitbhopal.ac.in',verified:true},hist:[{id:'EXP-2041',tier:'Sehore Express',items:'Special Veg Thali',amt:170,date:'Yesterday, 8:42 PM'}],pendingPay:null};
+EX_WINS.forEach(w=>st.exProg[w.id]=w.c);BP_WINS.forEach(w=>st.bpProg[w.id]=w.c);
+
+function fuzzy(text,q){if(!q)return true;const t=text.toLowerCase().replace(/\s+/g,''),s=q.toLowerCase().replace(/\s+/g,'');if(t.includes(s))return true;let i=0;for(const c of t){if(c===s[i])i++;if(i===s.length)return true;}return false;}
+function odo(el,val){const s=String(val);if(el.dataset.len!=s.length){el.dataset.len=s.length;el.innerHTML='₹<span aria-hidden="true">'+[...s].map(()=>'<span class="odo"><span class="d"><span class="s">'+[...Array(10).keys()].map(i=>'<span>'+i+'</span>').join('')+'</span></span></span>').join('')+'</span>';}const ds=el.querySelectorAll('.s');[...s].forEach((c,i)=>ds[i].style.transform='translateY(-'+c*1.2+'em)');el.setAttribute('aria-label',inr(val));}
+function glide(group){const a=group.querySelector('[aria-selected="true"]'),g=group.querySelector('.glide');if(!a||!g)return;g.style.width=a.offsetWidth+'px';g.style.transform='translateX('+(a.offsetLeft-4)+'px)';}
+function toast(msg,act,fn){const t=document.createElement('div');t.className='toast';t.innerHTML='<span>'+msg+'</span>'+(act?'<button>'+act+'</button>':'');const kill=()=>{t.style.opacity=0;setTimeout(()=>t.remove(),220)};if(act)t.querySelector('button').onclick=()=>{fn();kill()};$('#toasts').append(t);setTimeout(kill,4500);}
+
+function itemMatch(it,rname,tier){
+  if(st.diet==='veg'&&it[2]===1)return false;
+  if(st.diet==='nonveg'&&it[2]!==1)return false;
+  if(st.under150&&it[1]>150)return false;
+  if(tier==='batch'&&st.safeOnly&&it[4]===0)return false;
+  if(st.q&&!fuzzy(it[0]+' '+(it[3]||''),st.q)&&!fuzzy(rname,st.q))return false;
+  return true;
+}
+
+function renderGrid(list,elId,emptyId,tier,zoneFilter){
+  const box=$(elId);box.innerHTML='';let shown=0;
+  list.forEach(r=>{
+    if(zoneFilter&&zoneFilter!==ZONES[0]&&zoneFilter!==BP_HUBS[0]&&r.zone!==zoneFilter)return;
+    const matched=r.items.filter(it=>itemMatch(it,r.name,tier));
+    if(!matched.length)return;
+    shown++;
+    const c=document.createElement('article');c.className='card';
+    c.innerHTML='<h3>'+r.name+'</h3><div class="meta"><span>'+r.zone+(r.km?' · '+r.km+' km':'')+'</span><span>'+r.eta+'</span><span>'+r.note+'</span></div>';
+    matched.forEach((it,idx)=>{
+      const id=tier+'_'+r.id+'_'+idx+'_'+it[0].replace(/\W/g,'');
+      const row=document.createElement('div');row.className='item';
+      row.innerHTML='<div class="n"><span class="veg'+(it[2]?' nv':'')+'"></span>'+it[0]+(it[3]?' <span class="prep">· '+it[3]+'</span>':'')+'<div class="p">'+inr(it[1])+'</div></div><div class="ctl"></div>';
+      const ctl=row.querySelector('.ctl');
+      const paintCtl=()=>{
+        const q=(st.carts[tier].get(id)||{}).qty||0;
+        ctl.innerHTML=q?'<div class="step"><button aria-label="Remove one">−</button><output>'+q+'</output><button aria-label="Add one">+</button></div>':'<button class="add">Add</button>';
+        const bs=ctl.querySelectorAll('button');
+        const upd=d=>{const cur=st.carts[tier].get(id)||{id,name:it[0],price:it[1],src:r.name,qty:0};cur.qty+=d;if(cur.qty<=0)st.carts[tier].delete(id);else st.carts[tier].set(id,cur);paintCtl();updateTotals(true);};
+        if(q){bs[0].onclick=()=>upd(-1);bs[1].onclick=()=>upd(1);}else bs[0].onclick=()=>upd(1);
+      };
+      paintCtl();c.append(row);
+    });
+    box.append(c);setTimeout(()=>c.classList.add('in'),Math.min(shown,6)*40);
+  });
+  $(emptyId).hidden=shown>0;
+}
+
+function renderAll(){
+  renderGrid(EX,'#exGrid','#exEmpty','express',st.exZone);
+  renderGrid(BP,'#bpGrid','#bpEmpty','batch',st.bpHub);
+  renderGrid(CF,'#cfGrid','#cfEmpty','cafes',null);
+  updateVans();updateTotals();
+}
+
+function updateVans(){
+  const ew=EX_WINS.find(w=>w.id===st.exWin),en=st.exProg[ew.id];
+  $('#exTitle').textContent=ew.n+' van · '+ew.t;$('#exMeter i').style.width=Math.min(100,en/15*100)+'%';$('#exNote').textContent=en>=15?'Unlocked!':en+' of 15 orders';
+  const bw=BP_WINS.find(w=>w.id===st.bpWin),bn=st.bpProg[bw.id];
+  $('#bpTitle').textContent='Bhopal '+bw.n+' · '+bw.t+' (70 km · ~2 hr)';$('#bpMeter i').style.width=Math.min(100,bn/30*100)+'%';$('#bpNote').textContent=bn>=30?'Unlocked!':bn+' of 30 orders';
+  $('#coinBadge').textContent='Coins: '+st.coins;
+  $('#passBadge').hidden=st.passCredits<=0;$('#passBadge').textContent='Pass: '+st.passCredits+' meals';
+}
+
+function couponDisc(sub){
+  if(!st.coupon||!COUPONS[st.coupon])return 0;
+  const cp=COUPONS[st.coupon];
+  if(sub<cp.min)return 0;
+  return cp.type==='flat'?Math.min(sub,cp.val):Math.min(sub,cp.max,Math.round(sub*cp.val/100));
+}
+
+function calcCart(tier){
+  let sub=0,cnt=0;st.carts[tier].forEach(i=>{sub+=i.price*i.qty;cnt+=i.qty;});
+  let fee=0,disc=0;
+  if(cnt>0){
+    if(tier==='express')fee=20;
+    else if(tier==='batch')fee=30;
+    else{
+      const useP=$('#usePass').checked&&st.passCredits>0,useC=$('#useCoins').checked&&st.coins>0;
+      if(useP)disc+=Math.min(sub,Math.min(st.passCredits,cnt)*100);
+      if(useC)disc+=Math.min(Math.floor(st.coins/2),Math.max(0,sub-disc));
+      fee=(sub>=199||st.passCredits>0)?0:10;
+    }
+    const cDisc=Math.min(Math.max(0,sub-disc),couponDisc(sub));
+    disc+=cDisc;
+  }
+  return{sub,cnt,fee,disc,tot:Math.max(0,sub-disc+fee)};
+}
+
+let lastCnt=0;
+function updateTotals(pop){
+  const allCnt=['express','batch','cafes'].reduce((a,t)=>{let c=0;st.carts[t].forEach(i=>c+=i.qty);return a+c;},0);
+  $('#badge').textContent=allCnt;$('#menuBadge').textContent=allCnt;
+  if(pop&&allCnt!==lastCnt){['#badge','#menuBadge'].forEach(sel=>{const b=$(sel);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');});}
+  lastCnt=allCnt;
+  const c=calcCart(st.ctab);
+  odo($('#sSub'),c.sub);odo($('#sFee'),c.fee);odo($('#sTot'),c.tot);
+  $('#sDiscRow').hidden=c.disc<=0;$('#sDisc').textContent='-'+inr(c.disc);
+  $('#sFeeLbl').textContent=st.ctab==='express'?'Express van fee':st.ctab==='batch'?'Highway batch fee':'Campus runner fee';
+  $('#passToggles').hidden=st.ctab!=='cafes';
+  $('#passLeft').textContent=st.passCredits+' left';$('#coinsVal').textContent='Worth '+inr(Math.floor(st.coins/2));
+  $('#payBtn').disabled=!c.cnt;$('#payLab').textContent=c.cnt?'Proceed to Pay · '+inr(c.tot):'Add items to continue';
+  const msg=$('#couponMsg'),clr=$('#clearCoupon');
+  if(st.coupon&&COUPONS[st.coupon]){
+    const cp=COUPONS[st.coupon],cd=couponDisc(c.sub);
+    clr.hidden=false;msg.hidden=false;
+    if(cd>0){msg.className='coupon-msg ok';msg.textContent='✓ '+st.coupon+' applied: −'+inr(cd)+' ('+cp.label+')';}
+    else{msg.className='coupon-msg err';msg.textContent='Add '+inr(Math.max(0,cp.min-c.sub))+' more in this cart to use '+st.coupon+'.';}
+  }else{clr.hidden=true;}
+}
+
+function renderCartLines(){
+  const L=$('#cartLines'),m=st.carts[st.ctab];
+  if(!m.size){L.innerHTML='<div class="empty">This cart is empty.</div>';return;}
+  L.innerHTML='';
+  m.forEach(i=>{
+    const d=document.createElement('div');d.className='line';
+    d.innerHTML='<div><strong>'+i.name+'</strong><div class="muted">'+i.src+' · '+inr(i.price)+' × '+i.qty+'</div></div><strong>'+inr(i.price*i.qty)+'</strong><button class="rm">Remove</button>';
+    d.querySelector('.rm').onclick=()=>{const saved={...i};d.style.height=d.offsetHeight+'px';void d.offsetHeight;d.classList.add('gone');setTimeout(()=>{m.delete(i.id);renderCartLines();renderAll();},300);toast(saved.name+' removed','Undo',()=>{m.set(saved.id,saved);renderCartLines();renderAll();});};
+    L.append(d);
+  });
+}
+
+function buildPasses(){
+  const g=$('#passGrid');g.innerHTML='';
+  PASSES.forEach(p=>{
+    const d=document.createElement('div');d.className='pass-card';
+    d.innerHTML='<div><strong>'+p.name+'</strong><div style="font-size:1.5rem;font-weight:700">'+inr(p.price)+'</div></div><ul>'+p.perks.map(k=>'<li>'+k+'</li>').join('')+'</ul><button class="pay" style="height:40px">Activate '+p.name+'</button>';
+    d.querySelector('button').onclick=()=>openPay({type:'pass',amt:p.price,pass:p,label:p.name+' ('+p.meals+' meals + '+p.coins+' coins)'});
+    g.append(d);
+  });
+}
+
+function openPay(payload){st.pendingPay=payload;$('#pmSub').textContent=payload.label+' — '+inr(payload.amt);$('#pmWallet').textContent=inr(st.wallet);$('#payModal').hidden=false;}
+$('#pmCancel').onclick=$('#payScrim').onclick=()=>$('#payModal').hidden=true;
+$('#pmConfirm').onclick=()=>{
+  const p=st.pendingPay;if(!p)return;
+  const method=document.querySelector('input[name="pm"]:checked').value;
+  if(method==='Wallet'&&st.wallet<p.amt)return toast('Insufficient wallet balance');
+  if(method==='Wallet')st.wallet-=p.amt;
+  const pb=$('#payBtn');pb.classList.add('busy');$('#payModal').hidden=true;
+  setTimeout(()=>{
+    pb.classList.remove('busy');pb.classList.add('done');
+    if(p.type==='pass'){
+      st.passCredits+=p.pass.meals;st.passName=p.pass.name;st.coins+=p.pass.coins;
+      st.hist.unshift({id:'PASS-'+Math.floor(1000+Math.random()*9000),tier:'Meal Pass',items:p.pass.name,amt:p.amt,date:'Just now'});
+      toast(p.pass.name+' activated! +'+p.pass.coins+' coins');
+    }else{
+      const tier=p.tier;
+      if(tier==='express')st.exProg[st.exWin]=Math.min(15,st.exProg[st.exWin]+1);
+      if(tier==='batch')st.bpProg[st.bpWin]=Math.min(30,st.bpProg[st.bpWin]+1);
+      if(tier==='cafes'){
+        if($('#usePass').checked&&st.passCredits>0)st.passCredits=Math.max(0,st.passCredits-1);
+        if($('#useCoins').checked)st.coins=0;
+        st.coins+=Math.max(10,Math.round(p.amt*0.15));
+        $('#trackerBox').hidden=false;$('#trkTitle').textContent='Live Order · '+$('#gate').value;
+        const steps=$$('#trkSteps div');steps.forEach((s,i)=>s.classList.toggle('done',i===0));
+        setTimeout(()=>steps[1].classList.add('done'),2000);setTimeout(()=>steps[2].classList.add('done'),4500);setTimeout(()=>steps[3].classList.add('done'),7000);
+      }
+      st.hist.unshift({id:tier.toUpperCase().slice(0,3)+'-'+Math.floor(1000+Math.random()*9000),tier,items:st.carts[tier].size+' item(s)',amt:p.amt,date:'Just now'});
+      st.carts[tier].clear();st.coupon='';$('#couponInput').value='';$('#couponMsg').hidden=true;
+      toast('Order confirmed via '+method+'!');
+    }
+    setTimeout(()=>{pb.classList.remove('done');closeDrawers();renderCartLines();renderAll();},800);
+  },700);
+};
+
+function renderAccount(){
+  $('#acctBody').innerHTML=
+    '<div class="pitch-box" style="margin-bottom:12px"><strong>'+st.user.name+'</strong><div class="muted">'+st.user.reg+' · '+st.user.email+'</div><div style="margin-top:6px;font-size:.82rem;color:var(--ok);font-weight:700">'+(st.user.verified?'✓ Verified VIT Bhopal Student':'Unverified')+'</div></div>'+
+    '<div class="pitch-box" style="margin-bottom:12px"><strong>Wallet: '+inr(st.wallet)+' · Coins: '+st.coins+'</strong><div class="muted">Active Pass: '+(st.passCredits?st.passName+' ('+st.passCredits+' left)':'None')+'</div></div>'+
+    '<div class="pitch-box" style="margin-bottom:12px"><strong>Switch / Verify @vitbhopal.ac.in</strong><label style="margin-top:8px">Official Email</label><input id="vEmail" type="email" placeholder="name.year@vitbhopal.ac.in"><button class="add" id="vSend" style="margin-top:8px;width:100%">Send 6-Digit OTP</button><div id="vOtpBox" hidden style="margin-top:8px"><label>Enter OTP (demo: 123456)</label><div class="otp-row" id="otpInputs">'+Array(6).fill('<input maxlength="1" inputmode="numeric">').join('')+'</div><button class="pay" id="vVerify" style="margin-top:8px;height:40px">Verify Account</button></div><div id="vErr" style="color:var(--danger);font-size:.82rem;margin-top:6px"></div></div>'+
+    '<strong>Recent Orders</strong>'+st.hist.map(h=>'<div class="line"><div><strong>'+h.id+'</strong> · '+h.tier+'<div class="muted">'+h.items+' · '+h.date+'</div></div><strong>'+inr(h.amt)+'</strong></div>').join('');
+  $('#vSend').onclick=()=>{const em=$('#vEmail').value.trim().toLowerCase();if(!em.endsWith('@vitbhopal.ac.in')){$('#vErr').textContent='Only @vitbhopal.ac.in emails allowed.';return;}$('#vErr').textContent='';$('#vOtpBox').hidden=false;toast('OTP sent (use 123456)');};
+  const ins=$$('#otpInputs input');
+  ins.forEach((inp,i)=>{inp.oninput=()=>{if(inp.value&&i<5)ins[i+1].focus();};inp.onkeydown=e=>{if(e.key==='Backspace'&&!inp.value&&i>0)ins[i-1].focus();};inp.onpaste=e=>{e.preventDefault();const p=e.clipboardData.getData('text').replace(/\D/g,'').slice(0,6);p.split('').forEach((ch,idx)=>{if(ins[idx])ins[idx].value=ch;});ins[Math.min(5,p.length)].focus();};});
+  $('#vVerify').onclick=()=>{const code=ins.map(x=>x.value).join('');if(code!=='123456'){$('#vErr').textContent='Invalid OTP. Enter 123456.';return;}st.user.email=$('#vEmail').value.trim().toLowerCase();st.user.verified=true;toast('Account verified!');renderAccount();};
+}
+
+function closeDrawers(){['#sideMenu','#cart','#acct'].forEach(sel=>{$(sel).classList.remove('on');$(sel).setAttribute('aria-hidden','true');});$('#scrim').classList.remove('on');$('#menuBtn').setAttribute('aria-expanded','false');}
+$('#menuBtn').onclick=()=>{closeDrawers();$('#sideMenu').classList.add('on');$('#sideMenu').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');$('#menuBtn').setAttribute('aria-expanded','true');};
+$('#closeMenu').onclick=$('#closeCart').onclick=$('#closeAcct').onclick=$('#scrim').onclick=closeDrawers;
+const openCart=()=>{closeDrawers();$('#cart').classList.add('on');$('#cart').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');renderCartLines();updateTotals();glide($('#cartTabs'));};
+$('#cartBtn').onclick=openCart;
+$('#hdrCartBtn').onclick=openCart;
+$('#acctBtn').onclick=()=>{closeDrawers();renderAccount();$('#acct').classList.add('on');$('#acct').setAttribute('aria-hidden','false');$('#scrim').classList.add('on');};
+$('#payBtn').onclick=()=>{const c=calcCart(st.ctab);if(c.cnt)openPay({type:'order',tier:st.ctab,amt:c.tot,label:st.ctab.toUpperCase()+' order · '+$('#gate').value});};
+$('#usePass').onchange=$('#useCoins').onchange=()=>updateTotals();
+$('#applyCoupon').onclick=()=>{
+  const code=$('#couponInput').value.trim().toUpperCase(),msg=$('#couponMsg');
+  if(!code){msg.hidden=false;msg.className='coupon-msg err';msg.textContent='Enter a code first (try VIT20).';return;}
+  if(!COUPONS[code]){msg.hidden=false;msg.className='coupon-msg err';msg.textContent='Invalid code. Try VIT20, FIRST50, or EXAMNIGHT.';return;}
+  st.coupon=code;updateTotals();toast('Coupon '+code+' applied');
+};
+$('#couponInput').onkeydown=e=>{if(e.key==='Enter')$('#applyCoupon').click();};
+$('#clearCoupon').onclick=()=>{st.coupon='';$('#couponInput').value='';$('#couponMsg').hidden=true;updateTotals();};
+$('#pitchBtn').onclick=()=>{closeDrawers();$('#pitchModal').hidden=false;};
+$('#pitchClose').onclick=$('#pitchScrim').onclick=()=>$('#pitchModal').hidden=true;
+
+$$('#tabs button').forEach(b=>b.onclick=()=>{$$('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));glide($('#tabs'));st.tab=b.dataset.tab;['express','batch','cafes'].forEach(t=>$('#p-'+t).hidden=t!==st.tab);});
+$$('#cartTabs button').forEach(b=>b.onclick=()=>{$$('#cartTabs button').forEach(x=>x.setAttribute('aria-selected',x===b));glide($('#cartTabs'));st.ctab=b.dataset.ctab;renderCartLines();updateTotals();});
+
+const resetFilters=()=>{st.q='';st.diet='veg';st.under150=false;$('#qInput').value='';$('#qClear').hidden=true;$('#vegToggle').dataset.mode='veg';$('#vegLabel').textContent='Veg';$('#under150').setAttribute('aria-pressed','false');renderAll();};
+$$('[data-reset]').forEach(b=>b.onclick=resetFilters);
+$('#qInput').oninput=e=>{st.q=e.target.value;$('#qClear').hidden=!st.q;renderAll();};
+$('#qClear').onclick=()=>{st.q='';$('#qInput').value='';$('#qClear').hidden=true;renderAll();};
+$('#vegToggle').onclick=()=>{st.diet=st.diet==='veg'?'nonveg':'veg';$('#vegToggle').dataset.mode=st.diet;$('#vegLabel').textContent=st.diet==='veg'?'Veg':'Non-Veg';renderAll();};
+$('#under150').onclick=()=>{st.under150=!st.under150;$('#under150').setAttribute('aria-pressed',st.under150);renderAll();};
+$('#safeToggle').onclick=()=>{st.safeOnly=!st.safeOnly;$('#safeToggle').setAttribute('aria-pressed',st.safeOnly);renderAll();};
+
+$('#exWindows').innerHTML='<span class="glide"></span>'+EX_WINS.map(w=>'<button aria-selected="'+(w.id===st.exWin)+'" data-w="'+w.id+'">'+w.n+' '+w.t+'</button>').join('');
+$$('#exWindows button').forEach(b=>b.onclick=()=>{st.exWin=b.dataset.w;$$('#exWindows button').forEach(x=>x.setAttribute('aria-selected',x===b));glide($('#exWindows'));updateVans();});
+$('#bpWindows').innerHTML='<span class="glide"></span>'+BP_WINS.map(w=>'<button aria-selected="'+(w.id===st.bpWin)+'" data-w="'+w.id+'">'+w.n+' '+w.t+'</button>').join('');
+$$('#bpWindows button').forEach(b=>b.onclick=()=>{st.bpWin=b.dataset.w;$$('#bpWindows button').forEach(x=>x.setAttribute('aria-selected',x===b));glide($('#bpWindows'));updateVans();});
+$('#exZones').innerHTML=ZONES.map(z=>'<button class="chip" aria-pressed="'+(z===st.exZone)+'">'+z+'</button>').join('');
+$$('#exZones button').forEach(b=>b.onclick=()=>{st.exZone=b.textContent;$$('#exZones button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderAll();});
+$('#bpHubs').innerHTML=BP_HUBS.map(z=>'<button class="chip" aria-pressed="'+(z===st.bpHub)+'">'+z+'</button>').join('');
+$$('#bpHubs button').forEach(b=>b.onclick=()=>{st.bpHub=b.textContent;$$('#bpHubs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderAll();});
+
+$('#theme').onclick=e=>{const r=document.documentElement,dark=r.getAttribute('data-theme')==='dark',next=dark?'light':'dark';const flip=()=>r.setAttribute('data-theme',next);if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches)return flip();const x=e.clientX||innerWidth-60,y=e.clientY||30,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));document.startViewTransition(flip).ready.then(()=>r.animate({clipPath:['circle(0 at '+x+'px '+y+'px)','circle('+rad+'px at '+x+'px '+y+'px)']},{duration:600,easing:'ease-in-out',pseudoElement:'::view-transition-new(root)'}));};
+addEventListener('scroll',()=>$('#hdr').classList.toggle('small',scrollY>40),{passive:true});
+addEventListener('load',()=>{glide($('#tabs'));glide($('#exWindows'));glide($('#bpWindows'));});
+addEventListener('resize',()=>{glide($('#tabs'));glide($('#exWindows'));glide($('#bpWindows'));});
+buildPasses();renderAll();
+</script>
+</body>
+</html>
